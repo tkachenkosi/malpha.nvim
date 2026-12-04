@@ -360,9 +360,9 @@ function M.setup(options)
 	-- options = options or {}
 	-- config.title = options.title or config.title
 
-	local config_tmp = vim.tbl_deep_extend("force", config.pinned)
+	-- local config_tmp = vim.tbl_deep_extend("force", config.pinned)
 	config = vim.tbl_deep_extend("force", config, options or {})
-  config.pinned = vim.tbl_extend("force", config.pinned, config_tmp)
+  -- config.pinned = vim.tbl_extend("force", config.pinned, config_tmp)
 
 	-- обновляем pinned файлы, если они предоставлены
 	-- if options.pinned then
