@@ -358,27 +358,16 @@ end
 function M.setup(options)
 	options = options or {}
 
-  -- local rest = vim.deepcopy(options)
-  -- rest.pinned = nil
-
   config = vim.tbl_deep_extend("force", vim.deepcopy(config), vim.deepcopy(options))
+  config.pinned = nil
 
 	if options.pinned then
 			config.pinned = vim.list_extend(vim.deepcopy(defaults.pinned), options.pinned)
+	else
+		config.pinned = vim.deepcopy(defaults.pinned)
 	end
 
-
 	-- config = vim.tbl_deep_extend("force", config, options or {})
-
-	-- обновляем pinned файлы, если они предоставлены
-	-- if options.pinned then
-		-- config.pinned = options.pinned
-	-- end
-
-
-
-
-
 
 	-- валидаця
 	if config.count_recent < 10 then
