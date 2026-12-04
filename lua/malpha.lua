@@ -20,6 +20,9 @@ local v = vim.version()
 local config_dir = vim.fn.stdpath('config')
 
 -- Значения по умолчанию
+
+
+
 local config = {
 	title = "Start screen nvim "..v.major.."."..v.minor.."."..v.patch,
 	footer = "© Tkachenkosi. 2026",
@@ -362,7 +365,7 @@ function M.setup(options)
   config.pinned = nil
 
 	if options.pinned then
-			config.pinned = vim.list_extend(vim.deepcopy(defaults.pinned), options.pinned)
+			config.pinned = vim.list_extend(vim.deepcopy(defaults.pinned), vim.deepcopy(options.pinned))
 	else
 		config.pinned = vim.deepcopy(defaults.pinned)
 	end
