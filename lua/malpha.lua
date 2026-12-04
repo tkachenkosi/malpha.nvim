@@ -29,7 +29,7 @@ local config = {
 	count_recent = 20,
 	add_filter = false,		-- доп. фильтрация последних открытых файлов не из сессий
 	session_name = "/.session",
-	pinned = {}
+	pinned = {},
 }
 
 -- значения по умолчанию
@@ -361,7 +361,7 @@ function M.setup(options)
   -- local rest = vim.deepcopy(options)
   -- rest.pinned = nil
 
-  config = vim.tbl_deep_extend("force", vim.deepcopy(defaults.pinned), vim.deepcopy(options))
+  config = vim.tbl_deep_extend("force", vim.deepcopy(defaults), vim.deepcopy(options))
 
 	if options.pinned then
 			config.pinned = vim.list_extend(vim.deepcopy(defaults.pinned), options.pinned)
