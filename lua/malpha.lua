@@ -29,13 +29,11 @@ local config = {
 	count_recent = 20,
 	add_filter = false,		-- доп. фильтрация последних открытых файлов не из сессий
 	session_name = "/.session",
-	-- pinned = {
-	-- 	{"i", "~/.config/nvim/init.lua"},
-	-- 	{"c", "~/.config/nvim/lua/core/options.lua"},
-	-- 	{"m", "~/.config/nvim/lua/core/keymaps.lua"},
-	-- 	-- {"l", "~/.config/nvim/lua/core/lsp.lua"},
-	-- 	{"s", "~/.config/nvim/.session"},
-	-- }
+	pinned = {}
+}
+
+-- значения по умолчанию
+local defaults = {
 	pinned = {
 		{"i", config_dir .. "/init.lua"},
 		{"c", config_dir .. "/options.lua"},
@@ -43,6 +41,7 @@ local config = {
 		{"s", config_dir .. "/.session"},
 	}
 }
+
 
 --- Проверяет, является ли путь существующим файлом (а не директорией).
 --- @param path string Путь для проверки
@@ -357,17 +356,29 @@ function M.start()
 end
 
 function M.setup(options)
-	-- options = options or {}
-	-- config.title = options.title or config.title
+	options = options or {}
 
-	-- local config_tmp = vim.tbl_deep_extend("force", config.pinned)
-	config = vim.tbl_deep_extend("force", config, options or {})
-  -- config.pinned = vim.tbl_extend("force", config.pinned, config_tmp)
+  -- local rest = vim.deepcopy(options)
+  -- rest.pinned = nil
+
+  config = vim.tbl_deep_extend("force", vim.deepcopy(options))
+
+	if options.pinned then
+			config.pinned = vim.list_extend(vim.deepcopy(defaults.pinned), options.pinned)
+	end
+
+
+	-- config = vim.tbl_deep_extend("force", config, options or {})
 
 	-- обновляем pinned файлы, если они предоставлены
 	-- if options.pinned then
 		-- config.pinned = options.pinned
 	-- end
+
+
+
+
+
 
 	-- валидаця
 	if config.count_recent < 10 then
