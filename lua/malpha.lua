@@ -364,15 +364,18 @@ function M.setup(options)
 
   config = vim.tbl_deep_extend("force", vim.deepcopy(config), vim.deepcopy(options))
 
-	if options.pinned and config.update_pinned_mode then
+	if options.pinned then
 		config.pinned = nil
-		config.pinned = vim.list_extend(vim.deepcopy(defaults.pinned), options.pinned)
+		if config.update_pinned_mode then
+			config.pinned = vim.list_extend(vim.deepcopy(defaults.pinned), options.pinned)
+		else
+			config.pinned = options.pinned
+		end
 	else
 		config.pinned = vim.deepcopy(defaults.pinned)
 	end
 
 	-- config = vim.tbl_deep_extend("force", config, options or {})
-
 	-- валидаця
 	if config.count_recent < 10 then
 		config.count_recent = 10
