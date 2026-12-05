@@ -32,6 +32,7 @@ local config = {
 	count_recent = 20,
 	add_filter = false,		-- доп. фильтрация последних открытых файлов не из сессий
 	session_name = "/.session",
+	update_pinned_mode = false,	-- true - добовлять к defaults, false - переписывать
 	pinned = {},
 }
 
@@ -365,7 +366,11 @@ function M.setup(options)
   config.pinned = nil
 
 	if options.pinned then
-			config.pinned = vim.list_extend(vim.deepcopy(defaults.pinned), vim.deepcopy(options.pinned))
+		if config.update_pinned_mode then
+			config.pinned = vim.list_extend(vim.deepcopy(defaults.pinned), options.pinned)
+		else
+			config.pinned = options.pinned
+		end
 	else
 		config.pinned = vim.deepcopy(defaults.pinned)
 	end
