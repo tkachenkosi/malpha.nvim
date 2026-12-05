@@ -365,11 +365,8 @@ function M.setup(options)
   config = vim.tbl_deep_extend("force", vim.deepcopy(config), vim.deepcopy(options))
 
 	if options.pinned then
-		config.pinned = nil
 		if config.update_pinned_mode then
 			config.pinned = vim.list_extend(vim.deepcopy(defaults.pinned), options.pinned)
-		else
-			config.pinned = options.pinned
 		end
 	else
 		config.pinned = vim.deepcopy(defaults.pinned)
