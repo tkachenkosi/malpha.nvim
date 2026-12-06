@@ -338,8 +338,8 @@ function M.start()
 
   vim.bo[buf].modifiable = false
 	-- Скрываем курсор на стартовом экране
-	vim.opt.guicursor:append("a:StartScreen/blank")
-	vim.api.nvim_set_hl(buf, "StartScreen", { blend = 100 }) -- Полностью прозрачный курсор
+	-- vim.opt.guicursor:append("a:StartScreen/blank")
+	-- vim.api.nvim_set_hl(buf, "StartScreen", { blend = 100 }) -- Полностью прозрачный курсор
 
   -- Привязка клавиш
   local opts = { noremap = true, silent = true, buffer = buf }
