@@ -39,10 +39,10 @@ local config = {
 -- значения по умолчанию
 local defaults = {
 	pinned = {
-		{"i", config_dir .. "/init.lua"},
-		{"c", config_dir .. "/options.lua"},
-		{"m", config_dir .. "/keymaps.lua"},
-		{"s", config_dir .. "/.session"},
+		{"0", config_dir .. "/init.lua"},
+		{"1", config_dir .. "/options.lua"},
+		{"2", config_dir .. "/keymaps.lua"},
+		{"3", config_dir .. "/.session"},
 	}
 }
 
