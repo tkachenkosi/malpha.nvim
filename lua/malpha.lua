@@ -24,7 +24,7 @@ local config_dir = vim.fn.stdpath('config')
 
 
 local config = {
-	title = "Nvim "..v.major.."."..v.minor.."."..v.patch.."  Host: "..vim.uv.os_gethostname().."  Path: "..vim.uv.cwd(),
+	title = "Nvim "..v.major.."."..v.minor.."."..v.patch.."  "..vim.uv.os_gethostname().."  "..vim.uv.cwd(),
 	footer = "© Tkachenkosi. 2026",
 	color_title = "#3b77b3",
 	color_footer = "#2f5e8c",
